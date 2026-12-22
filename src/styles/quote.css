@@ -1,0 +1,107 @@
+/* Quote & order workflow drawer — cream panel, stepped checkout */
+.vk-quote-backdrop{position:fixed;inset:0;z-index:90;background:#0000;visibility:hidden;pointer-events:none;transition:background .3s,visibility 0s linear .38s;display:flex;justify-content:flex-end}
+.vk-quote-backdrop.is-open{visibility:visible;pointer-events:auto;background:#00000094;backdrop-filter:blur(4px);transition:background .3s,visibility 0s}
+.vk-quote-drawer{position:relative;z-index:1;width:min(490px,100vw);height:100dvh;max-height:100dvh;background:#f4f2ee;color:#17171a;display:flex;flex-direction:column;text-align:left;box-shadow:-18px 0 50px #00000038;transform:translateX(102%);transition:transform .38s cubic-bezier(.16,1,.3,1);outline:0;overflow:hidden}
+.is-open .vk-quote-drawer{transform:translateX(0)}
+
+/* Header */
+.vk-quote-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:26px 28px 20px;border-bottom:1px solid #d5d0c7}
+.vk-quote-eyebrow{display:flex;align-items:center;gap:10px;color:#817a72;font:600 10px var(--vk-font);letter-spacing:.18em;text-transform:uppercase;line-height:1.2}
+.vk-quote-eyebrow i{display:block;width:24px;height:1px;background:#c39a5a;flex:none}
+.vk-quote-head h2{margin:12px 0 0;color:#17171a;font:400 clamp(24px,2.2vw,27px)/1.15 var(--vk-font);letter-spacing:-.01em}
+.vk-quote-head h2 sup{position:relative;top:-.55em;margin-left:6px;color:#9b6721;font:600 13px/1 var(--vk-font);vertical-align:baseline}
+.vk-quote-close{flex:none;display:grid;place-items:center;width:36px;height:36px;margin:-4px -6px 0 0;padding:0;border:0;background:transparent;color:#17171a;cursor:pointer;transition:color .2s}
+.vk-quote-close:hover{color:#9b6721}
+
+/* Stepper */
+.vk-quote-steps{display:grid;grid-template-columns:repeat(3,1fr);background:#ece8e1;border-bottom:1px solid #d5d0c7}
+.vk-quote-steps span{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 8px;color:#8e887f;font:600 10px var(--vk-font);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.vk-quote-steps b{display:grid;place-items:center;width:18px;height:18px;border:1px solid #b8b2a8;border-radius:50%;font:600 10px/1 var(--vk-font)}
+.vk-quote-steps span.is-active{color:#17171a}
+.vk-quote-steps span.is-active b{background:#17171a;border-color:#17171a;color:#fff}
+
+/* Step 1 — cart */
+.vk-quote-items{flex:1;overflow:auto;padding:12px 28px;overscroll-behavior:contain}
+.vk-quote-item{display:grid;grid-template-columns:68px minmax(0,1fr) auto;align-items:start;gap:14px;padding:16px 0;border-bottom:1px solid #d5d0c7}
+.vk-quote-thumb{width:68px;height:68px;padding:6px;display:grid;place-items:center;background:#fff;border:1px solid #e0dcd4;overflow:hidden;color:#b8914f}
+.vk-quote-thumb img{display:block;width:100%;height:100%;object-fit:contain}
+.vk-quote-meta{min-width:0;padding-top:2px}
+.vk-quote-meta strong{display:block;color:#17171a;font:700 13px/1.35 var(--vk-font);letter-spacing:.06em;overflow-wrap:anywhere}
+.vk-quote-meta>span{display:block;margin-top:3px;color:#7e776f;font:500 10px/1.45 var(--vk-font);letter-spacing:.06em;text-transform:uppercase}
+.vk-quote-meta>small{display:block;margin-top:3px;color:#9b6721;font:500 10.5px/1.5 var(--vk-font);letter-spacing:.02em;overflow-wrap:anywhere}
+.vk-quote-qty{display:inline-flex;align-items:center;gap:10px;margin-top:9px;padding:3px 8px;background:#fff;border:1px solid #ccc7be}
+.vk-quote-qty button{display:grid;place-items:center;padding:3px;border:0;background:transparent;color:#17171a;cursor:pointer;transition:color .2s}
+.vk-quote-qty button:hover{color:#9b6721}
+.vk-quote-qty span{min-width:14px;text-align:center;font:600 11px var(--vk-font);color:#17171a}
+.vk-quote-remove{align-self:center;display:grid;place-items:center;padding:6px;border:0;background:transparent;color:#7c756d;cursor:pointer;transition:color .2s}
+.vk-quote-remove:hover{color:#17171a}
+
+.vk-quote-footer{display:grid;gap:14px;padding:20px 28px 26px;background:#efece6;border-top:1px solid #d5d0c7}
+.vk-quote-summary{display:flex;align-items:baseline;justify-content:space-between;gap:16px;color:#6e6962;font:400 13px var(--vk-font)}
+.vk-quote-summary strong{color:#17171a;font:700 13px var(--vk-font);white-space:nowrap}
+.vk-quote-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vk-quote-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:13px 14px;border:1px solid #17171a;background:#17171a;color:#fff;font:700 10px/1.2 var(--vk-font);letter-spacing:.11em;text-transform:uppercase;text-decoration:none;text-align:center;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.vk-quote-btn.is-solid:hover{background:#9b6721;border-color:#9b6721}
+.vk-quote-btn.is-outline{border-color:#b5afa6;background:transparent;color:#17171a}
+.vk-quote-btn.is-outline:hover{border-color:#17171a;background:#eae6df}
+
+.vk-quote-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:36px 32px;text-align:center}
+.vk-quote-empty>svg{color:#9b6721}
+.vk-quote-empty p{margin:8px 0 0;color:#17171a;font:500 18px/1.3 var(--vk-font)}
+.vk-quote-empty span{max-width:290px;color:#817a72;font:400 12.5px/1.65 var(--vk-font)}
+.vk-quote-empty .vk-quote-btn{margin-top:8px;padding-left:22px;padding-right:22px}
+
+/* Step 2 — details form */
+.vk-quote-details{flex:1;min-height:0;display:flex;flex-direction:column}
+.vk-quote-fields{flex:1;overflow:auto;overscroll-behavior:contain;display:grid;align-content:start;gap:14px;padding:22px 28px 24px}
+.vk-quote-fields label{display:grid;gap:7px;color:#67625c;font:600 10px/1.3 var(--vk-font);letter-spacing:.1em;text-transform:uppercase}
+.vk-quote-fields input,.vk-quote-fields textarea{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #cbc6be;border-radius:0;background:#fff;color:#17171a;font:400 13px/1.5 var(--vk-font);letter-spacing:0;text-transform:none;outline:none;transition:border-color .2s,box-shadow .2s}
+.vk-quote-fields input::placeholder,.vk-quote-fields textarea::placeholder{color:#a39e96}
+.vk-quote-fields input:focus,.vk-quote-fields textarea:focus{border-color:#17171a;box-shadow:0 0 0 1px #17171a}
+.vk-quote-fields textarea{resize:vertical;min-height:84px}
+.vk-quote-fields input[aria-invalid="true"]{border-color:#b3261e;box-shadow:0 0 0 1px #b3261e}
+.vk-quote-fields em{color:#b3261e;font:500 11px/1.4 var(--vk-font);letter-spacing:.01em;text-transform:none;font-style:normal}
+
+/* Step 3 — confirmation */
+.vk-quote-confirmed{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:12px;padding:38px 28px 32px;text-align:center}
+.vk-quote-confirmed-icon{color:#2f7d4a}
+.vk-quote-ref{display:inline-block;padding:5px 11px;border:1px solid #d9c49e;background:#fff9ee;color:#9b6721;font:700 11px/1.4 var(--vk-font);letter-spacing:.12em;text-transform:uppercase}
+.vk-quote-confirmed h3{margin:4px 0 0;color:#17171a;font:400 clamp(21px,1.9vw,24px)/1.25 var(--vk-font);letter-spacing:-.005em}
+.vk-quote-confirmed p{max-width:350px;margin:0;color:#6b655e;font:400 13px/1.65 var(--vk-font)}
+.vk-quote-confirmed p strong{color:#17171a;font-weight:700}
+.vk-quote-confirmed-list{width:100%;margin:12px 0 8px;border-top:1px solid #d5d0c7;text-align:left}
+.vk-quote-confirmed-list>div{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #d5d0c7;font:400 12px/1.45 var(--vk-font);color:#3d3a36}
+.vk-quote-confirmed-list strong{color:#17171a;font-weight:700}
+.vk-quote-confirmed-list small{flex:none;max-width:45%;color:#7e776f;font:500 10px/1.4 var(--vk-font);letter-spacing:.06em;text-transform:uppercase;text-align:right}
+.vk-quote-confirmed-actions{display:grid;gap:10px;width:100%;max-width:270px;margin-top:8px}
+.vk-quote-confirmed-actions .vk-quote-btn{width:100%}
+
+.vk-quote-drawer button:focus-visible,.vk-quote-drawer a:focus-visible,.vk-quote-drawer input:focus-visible,.vk-quote-drawer textarea:focus-visible{outline:2px solid #c2a16c;outline-offset:3px}
+.vk-quote-drawer input:focus-visible,.vk-quote-drawer textarea:focus-visible{outline:none}
+
+@media(max-width:480px){
+  .vk-quote-head{padding:22px 20px 18px}
+  .vk-quote-items{padding:8px 20px}
+  .vk-quote-footer{padding:16px 20px 20px}
+  .vk-quote-fields{padding:18px 20px 20px;gap:12px}
+  .vk-quote-confirmed{padding:30px 20px 26px}
+  .vk-quote-actions{grid-template-columns:1fr}
+  .vk-quote-steps span{font-size:9px;letter-spacing:.06em;gap:5px}
+  .vk-quote-confirmed-list>div{flex-wrap:wrap;gap:4px 14px}
+}
+@media(max-width:360px){
+  .vk-quote-steps span{gap:4px;font-size:8px}
+  .vk-quote-item{gap:10px}
+}
+
+/* Print only the summary when the user chooses Print summary */
+@media print{
+  html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+  .vk-header,main,.vk-footer,.vk-drawer-backdrop,.vk-back-to-top,.vk-route-loading{display:none!important}
+  .vk-quote-backdrop{position:static!important;display:block!important;visibility:visible!important;background:#fff!important;backdrop-filter:none!important;pointer-events:auto!important}
+  .vk-quote-backdrop .vk-quote-drawer{width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;box-shadow:none!important;transform:none!important;background:#fff!important;overflow:visible!important}
+  .vk-quote-close,.vk-quote-confirmed-actions{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .vk-quote-backdrop,.vk-quote-drawer{transition:none}
+}

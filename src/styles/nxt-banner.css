@@ -1,0 +1,20 @@
+/* NXT premium banner — exact gradient palette and motion from the LEDwell reference:
+   yellow -> coral -> magenta -> purple -> blue, 120deg, 320% canvas, 14s smooth back-and-forth drift */
+.vk-nxt-banner{position:relative;overflow:hidden;min-height:370px;display:flex;align-items:center;padding:58px clamp(7vw,12vw,230px);background:linear-gradient(120deg,#e5cf3d,#e76f51,#d6409f,#5e35b1,#1e3ae6) 0 0/320% 320%;animation:nxtGradientShift 14s infinite;color:#fff;text-align:left;text-decoration:none;will-change:background-position}
+.vk-nxt-copy{position:relative;z-index:1}
+.vk-nxt-copy h2{font:700 clamp(32px,4.2vw,57px)/1.14 var(--vk-font);color:#fff;margin:0 0 22px;letter-spacing:-.02em;text-shadow:0 2px 22px #14103c73,0 1px 2px #14103c59}
+.vk-nxt-copy h2:after{content:'';display:block;width:48px;height:1px;background:#fff;margin-top:22px}
+
+@keyframes nxtGradientShift{
+  0%{background-position:0%}
+  50%{background-position:100%}
+  100%{background-position:0%}
+}
+
+@media(max-width:700px){
+  .vk-nxt-banner{min-height:340px;padding:55px 8%}
+  .vk-nxt-copy h2{font-size:35px}
+}
+@media(prefers-reduced-motion:reduce){
+  .vk-nxt-banner{animation:none;background-position:50%}
+}

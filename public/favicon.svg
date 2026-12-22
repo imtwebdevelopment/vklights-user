@@ -1,0 +1,13 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="vkGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2b45f"/>
+      <stop offset="1" stop-color="#e59a3b"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="12" fill="#080808"/>
+  <g transform="translate(6 18.5) scale(0.12714)">
+    <path fill="#fff" d="M0 0H53L137 172L220 0H274L169 212H105Z"/>
+    <path fill="url(#vkGold)" d="M345 0H409L295 106L409 212H345L231 106Z"/>
+  </g>
+</svg>

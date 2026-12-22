@@ -1,0 +1,32 @@
+/* Auto-scrolling certifications strip (below NXT banner, above footer) */
+.vk-certs{background:#050505;color:#fff;border-top:1px solid #ffffff12;padding:clamp(26px,2.8vw,40px) 0;overflow:hidden}
+.vk-certs-viewport{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%)}
+.vk-certs-track{display:flex;width:max-content;animation:vk-certs-scroll 42s linear infinite;will-change:transform}
+.vk-certs-viewport:hover .vk-certs-track{animation-play-state:paused}
+.vk-certs-group{display:flex;flex:none}
+.vk-certs-item{flex:none;width:330px;padding:0 24px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center}
+.vk-certs-icon{display:grid;place-items:center;width:88px;height:88px;margin-bottom:16px;border:1px solid #ffffff52;border-radius:50%;background:#ffffff05;transition:border-color .25s,background .25s}
+.vk-certs-item:hover .vk-certs-icon{border-color:#c9a15f;background:#ffffff0b}
+.vk-certs-icon img{display:block;width:64px;height:64px;object-fit:contain}
+.vk-certs-item b{display:block;color:#fff;font:600 16.5px/1.3 var(--vk-font);letter-spacing:.005em}
+.vk-certs-item small{display:block;max-width:270px;margin-top:6px;color:#b9b6b0;font:400 12px/1.55 var(--vk-font)}
+
+@keyframes vk-certs-scroll{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-50%,0,0)}
+}
+
+@media(max-width:700px){
+  .vk-certs{padding:24px 0 26px}
+  .vk-certs-item{width:262px;padding:0 18px}
+  .vk-certs-icon{width:74px;height:74px;margin-bottom:13px}
+  .vk-certs-icon img{width:54px;height:54px}
+  .vk-certs-item b{font-size:14.5px}
+  .vk-certs-item small{font-size:11.5px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .vk-certs-track{animation:none}
+  .vk-certs-viewport{overflow-x:auto}
+  .vk-certs-icon{transition:none}
+}
