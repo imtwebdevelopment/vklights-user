@@ -7,6 +7,7 @@ import FeaturedProducts from '../components/FeaturedProducts.jsx'
 import ArchitecturalShowcase from '../components/ArchitecturalShowcase.jsx'
 import PartnersMarquee from '../components/PartnersMarquee.jsx'
 import NXTBanner from '../components/NXTBanner.jsx'
+import Testimonials from '../components/Testimonials.jsx'
 import CertificationsStrip from '../components/CertificationsStrip.jsx'
 import Footer from '../components/Footer.jsx'
 
@@ -22,6 +23,7 @@ export default function Home() {
       <ArchitecturalShowcase />
       <PartnersMarquee />
       <NXTBanner />
+      <Testimonials />
       <CertificationsStrip />
     </main>
     <Footer />
