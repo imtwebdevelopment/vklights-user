@@ -5,13 +5,13 @@ import Reveal from './Reveal.jsx'
 import '../styles/architectural-showcase.css'
 
 // x / y are percentages of the showcase image, placed on the lit fixtures
-// of the dusk exterior photograph (interior glazing, wall sconces, path lights).
+// of the Mediterranean villa twilight photograph (archway soffit, living room, wall sconce, step light, stone wall washer).
 const products = [
-  { model: 'LW-SL-622', place: 'WASHROOMS', image: vkAssets.productPhotographs.bestInClass[0].src, x: 24.4, y: 48.3, popupLeft: true },
-  { model: 'LW-SL-618', place: 'BEDROOM, LIVING AREA, DINING', image: vkAssets.productPhotographs.bestInClass[1].src, x: 50.8, y: 28.8, popupRight: true },
-  { model: 'LW-WL-456', place: 'OUTDOOR COVERED', image: vkAssets.productPhotographs.bestInClass[2].src, x: 55.6, y: 65.8 },
-  { model: 'LW-BL-410', place: 'OUTDOOR', image: vkAssets.productPhotographs.bestInClass[3].src, x: 34.2, y: 68.3 },
-  { model: 'LW-WW-475', place: 'WALL WASHER', image: vkAssets.productPhotographs.bestInClass[4].src, x: 43.2, y: 41.8 },
+  { model: 'LW-SL-622', place: 'WASHROOMS', image: vkAssets.productPhotographs.bestInClass[0].src, x: 34.8, y: 47.0, popupLeft: true },
+  { model: 'LW-SL-618', place: 'BEDROOM, LIVING AREA, DINING', image: vkAssets.productPhotographs.bestInClass[1].src, x: 62.2, y: 50.5, popupRight: true },
+  { model: 'LW-WL-456', place: 'OUTDOOR COVERED', image: vkAssets.productPhotographs.bestInClass[2].src, x: 69.2, y: 50.5 },
+  { model: 'LW-BL-410', place: 'OUTDOOR', image: vkAssets.productPhotographs.bestInClass[3].src, x: 49.0, y: 66.8 },
+  { model: 'LW-WW-475', place: 'WALL WASHER', image: vkAssets.productPhotographs.bestInClass[4].src, x: 80.5, y: 43.2 },
 ]
 
 export default function ArchitecturalShowcase() {

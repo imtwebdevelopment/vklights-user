@@ -78,8 +78,8 @@ export const vkAssets = {
   aboutLightingImage: `${upload}/2024/04/section2bg1.jpg`,
   smartLighting: `${upload}/2024/04/bgimagehome123.webp`,
   architecturalShowcase: {
-    exterior: '/images/showcase/exterior-dusk.jpg',
-    exteriorAlt: 'Modern brick and glass home with warm exterior wall lights, porch lighting and garden path lights at dusk',
+    exterior: '/images/showcase/mediterranean-villa-twilight.jpg',
+    exteriorAlt: 'Modern curved Mediterranean stucco villa with arched glass windows, terracotta accents, reflective courtyard pool, bronze wall sconces, recessed loggia downlights, step lights, and linear wall washer at twilight',
   },
   nxtBanner: null,
   promotionalBanners: {
