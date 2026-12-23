@@ -94,19 +94,27 @@ export default function Header() {
 
   return <>
     <header className={`vk-header${scrolled ? ' is-scrolled' : ''}`}>
-      <button ref={triggerRef} className="vk-menu-trigger" type="button" aria-label="Open navigation menu" aria-expanded={isOpen} onClick={() => { setIsOpen(true); setMegaOpen(false) }}><Menu aria-hidden="true" /></button>
+      <button ref={triggerRef} className="vk-menu-trigger" type="button" aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={isOpen} onClick={() => { setIsOpen((open) => !open); setMegaOpen(false) }}><Menu size={20} strokeWidth={1.5} aria-hidden="true" /></button>
       <a className="vk-logo" href="/" aria-label="VK LIGHTS home"><img src="/vk-lights-logo.svg" alt="" /></a>
       <nav className="vk-primary-nav" aria-label="Main navigation">
         <div className={`vk-products-nav${megaOpen ? ' is-open' : ''}`} ref={productsNavRef}>
-          <button type="button" aria-expanded={megaOpen} aria-controls="vk-products-menu" onClick={() => setMegaOpen((open) => !open)}>Products <ChevronDown size={14} aria-hidden="true" /></button>
+          <button type="button" aria-expanded={megaOpen} aria-controls="vk-products-menu" onClick={() => setMegaOpen((open) => { if (!open) setActiveMenuCategory('cob-lights'); return !open })}>Products <ChevronDown size={14} aria-hidden="true" /></button>
           <div className="vk-mega-menu" id="vk-products-menu" role="region" aria-label="Product categories" hidden={!megaOpen}>
             <div className="vk-mega-heading"><span>EXPLORE THE COLLECTION</span><button type="button" aria-label="Close product categories" onClick={() => setMegaOpen(false)}><X size={17} /></button></div>
-            <div className="vk-mega-categories">{getRootCategories().sort((a, b) => productMenuOrder.indexOf(a.slug) - productMenuOrder.indexOf(b.slug)).map((category) => <ProductMenuCategory
-              category={category}
-              key={category.id}
-              expanded={activeMenuCategory === category.slug}
-              onToggle={() => setActiveMenuCategory((active) => active === category.slug ? null : category.slug)}
-            />)}</div>
+            <div className="vk-mega-categories">{(() => {
+              const ordered = getRootCategories().sort((a, b) => productMenuOrder.indexOf(a.slug) - productMenuOrder.indexOf(b.slug))
+              const columns = [ordered.filter((_, index) => index % 2 === 0), ordered.filter((_, index) => index % 2 === 1)]
+              return columns.map((column, colIndex) => (
+                <div className="vk-mega-column" key={`mega-col-${colIndex}`}>
+                  {column.map((category) => <ProductMenuCategory
+                    category={category}
+                    key={category.id}
+                    expanded={activeMenuCategory === category.slug}
+                    onToggle={() => setActiveMenuCategory((active) => active === category.slug ? null : category.slug)}
+                  />)}
+                </div>
+              ))
+            })()}</div>
             <div className="vk-mega-bottom"><span>Looking for a specific light?</span><a href="/products">BROWSE PRODUCTS <ArrowUpRight size={14} /></a></div>
           </div>
         </div>

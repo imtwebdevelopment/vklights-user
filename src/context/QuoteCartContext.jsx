@@ -31,10 +31,11 @@ export function QuoteCartProvider({ children }) {
   }, [items])
 
   const addItem = (product) => setItems((current) => {
+    const addedQty = Math.max(1, Math.floor(Number(product.qty) || 1))
     if (current.some((item) => item.id === product.id)) {
-      return current.map((item) => item.id === product.id ? { ...item, ...product, qty: (item.qty || 1) + 1 } : item)
+      return current.map((item) => item.id === product.id ? { ...item, ...product, qty: (item.qty || 1) + addedQty } : item)
     }
-    return [...current, { ...product, qty: 1 }]
+    return [...current, { ...product, qty: addedQty }]
   })
 
   const changeQty = (id, delta) => setItems((current) => current

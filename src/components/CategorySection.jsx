@@ -32,15 +32,21 @@ function CategoryGlyph({ type }) {
   </svg>
 }
 
-function CategoryTile({ category, active, onActivate }) {
-  return <article className={`vk-category-item${active ? ' is-active' : ''}`} onPointerEnter={onActivate}>
+function CategoryTile({ category, active, onEnter, onLeave, onToggle }) {
+  return <article
+    className={`vk-category-item${active ? ' is-active' : ''}`}
+    onPointerEnter={onEnter}
+    onPointerLeave={onLeave}
+  >
     <button
       className="vk-category-trigger"
       type="button"
       aria-label={`${category.name}${active ? ', expanded' : ', show subcategories'}`}
-      aria-pressed={active}
-      onFocus={onActivate}
-      onClick={onActivate}
+      aria-expanded={active}
+      onFocus={(event) => {
+        if (event.currentTarget.matches(':focus-visible')) onEnter(event)
+      }}
+      onClick={onToggle}
     >
       <CategoryGlyph type={category.glyph} />
       <span className="vk-category-trigger-label">{category.name}</span>
@@ -68,7 +74,7 @@ export default function CategorySection() {
       className="vk-category-grid"
       aria-label="Explore lighting categories"
       onPointerLeave={(event) => {
-        if (!event.currentTarget.contains(document.activeElement)) setActiveSlug(null)
+        if (event.pointerType !== 'touch') setActiveSlug(null)
       }}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setActiveSlug(null)
@@ -79,7 +85,21 @@ export default function CategorySection() {
           key={category.slug}
           category={category}
           active={activeSlug === category.slug}
-          onActivate={() => setActiveSlug(category.slug)}
+          onEnter={(event) => {
+            if (event.pointerType !== 'touch') setActiveSlug(category.slug)
+          }}
+          onLeave={(event) => {
+            if (event.pointerType !== 'touch') {
+              setActiveSlug((current) => (current === category.slug ? null : current))
+            }
+          }}
+          onToggle={(event) => {
+            if (event.nativeEvent?.pointerType === 'mouse') {
+              setActiveSlug(category.slug)
+              return
+            }
+            setActiveSlug((current) => (current === category.slug ? null : category.slug))
+          }}
         />)}
       </div>)}
     </div>

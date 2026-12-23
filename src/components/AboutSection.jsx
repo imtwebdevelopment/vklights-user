@@ -1,13 +1,15 @@
-import { ArrowRight } from 'lucide-react'
+import { MoveRight } from 'lucide-react'
 import { vkAssets } from '../assets/vkAssets.js'
 import Reveal from './Reveal.jsx'
 import '../styles/about-section.css'
 
-const aboutCopy = 'Lighting shapes the way we experience social, urban, work, and living spaces. Thoughtful architectural illumination can complement a space’s character and bring clarity to everyday environments.'
+const aboutCopy = 'At VK LIGHTS, we strive to illuminate social, urban, work, and living spaces with perfect precision. Our mission is to seamlessly integrate lighting systems into the architectural context, enriching the natural elegance of each environment and revolutionizing our experience and engagement within these spaces.'
 
 export default function AboutSection() {
   return <section className="vk-about" aria-label="About VK LIGHTS">
     <img className="vk-about-fixture" src={vkAssets.aboutLightingImage} alt="" aria-hidden="true" />
-    <Reveal className="vk-about-copy"><p>{aboutCopy}</p><a href="/about">Know more about the company <ArrowRight size={16} /></a></Reveal>
+    <div className="vk-about-inner">
+      <Reveal className="vk-about-copy"><p>{aboutCopy}</p><a href="/about">Know more about the company <MoveRight size={17} aria-hidden="true" /></a></Reveal>
+    </div>
   </section>
 }

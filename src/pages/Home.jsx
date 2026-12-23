@@ -19,10 +19,10 @@ export default function Home() {
       <AboutSection />
       <CategorySection />
       <SmartLighting />
-      <FeaturedProducts />
       <ArchitecturalShowcase />
       <PartnersMarquee />
       <NXTBanner />
+      <FeaturedProducts />
       <Testimonials />
       <CertificationsStrip />
     </main>
