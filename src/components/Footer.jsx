@@ -13,7 +13,7 @@ function WhatsAppMark() {
 // Contact details shown in the footer. Update with VK LIGHTS's verified details when available.
 const CONTACT = {
   email: 'info@vklights.in',
-  expert: '+1 800 555 7890',
+  expert: '8970651231',
   whatsapp: '8970651231',
 }
 
@@ -93,7 +93,7 @@ export default function Footer() {
         <h3>Connect</h3>
         <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
         <div className="vk-footer-contact-card" aria-label="Talk to VK LIGHTS">
-          <a className="vk-footer-contact-row" href={`tel:${CONTACT.expert}`}>
+          <a className="vk-footer-contact-row" href={`tel:+91${CONTACT.expert}`}>
             <span className="vk-footer-contact-icon" aria-hidden="true"><Phone size={25} strokeWidth={1.8} fill="currentColor" /></span>
             <span><small>Talk to our Expert</small><b>{CONTACT.expert}</b></span>
           </a>

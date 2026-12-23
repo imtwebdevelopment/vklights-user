@@ -35,7 +35,6 @@ function ProductListing({ category }) {
 
   return <div className="vk-catalog-page">
     <div className="vk-catalog-title"><span>VK LIGHTS · REFERENCE CATALOGUE</span><h1>{category ? category.name : 'All Products'}</h1><p>{category ? `${filtered.length} reference entries in ${category.name}` : `${filtered.length} reference catalogue entries`}</p></div>
-    <p className="vk-catalog-provenance">Public reference catalogue for layout demonstration only. These entries are not verified VK LIGHTS inventory; availability and specifications are unconfirmed.</p>
     <div className="vk-catalog-layout"><CatalogSidebar activeSlug={category?.slug} />
       <section className="vk-catalog-results" aria-label={category ? `${category.name} products` : 'Products'}>
         {subcategories.length > 0 && <nav className="vk-subcategory-links" aria-label={`${category.name} subcategories`}>{subcategories.map((child) => <a href={categoryHref(child)} key={child.id}>{child.name}<span>{child.count}</span></a>)}</nav>}
@@ -64,14 +63,13 @@ export function ProductPage({ slug }) {
   const related = product.categories.map((item) => catalogCategories.find((category) => category.slug === item.slug)).filter(Boolean)
   return <section className="vk-product-detail">
     <a className="vk-back-link" href="/products"><ArrowLeft size={15} /> All products</a>
-    <p className="vk-catalog-provenance">Public reference listing only; not verified VK LIGHTS inventory. Availability and specifications are unconfirmed.</p>
-    <div className="vk-product-detail-layout"><div className="vk-product-detail-photo">{image ? <img src={image} alt={product.name} /> : <span>{product.name}</span>}</div><div className="vk-product-detail-copy"><span>PUBLIC REFERENCE ENTRY</span><h1>{product.name}</h1>{related.length > 0 && <div className="vk-product-categories">{related.map((category) => <a key={category.id} href={categoryHref(category)}>{category.name}</a>)}</div>}{description && <p>{description}</p>}<button className="vk-detail-quote" type="button" aria-pressed={items.some((item) => item.id === product.id)} onClick={() => addItem(quoteItemFromProduct(product, image))}>{items.some((item) => item.id === product.id) ? 'Added to quote' : 'Add to quote'} {items.some((item) => item.id === product.id) ? <Check size={16} /> : <ArrowRight size={16} />}</button><small>This public reference listing is not verified VK LIGHTS inventory.</small></div></div>
+    <div className="vk-product-detail-layout"><div className="vk-product-detail-photo">{image ? <img src={image} alt={product.name} /> : <span>{product.name}</span>}</div><div className="vk-product-detail-copy"><span>VK LIGHTS</span><h1>{product.name}</h1>{related.length > 0 && <div className="vk-product-categories">{related.map((category) => <a key={category.id} href={categoryHref(category)}>{category.name}</a>)}</div>}{description && <p>{description}</p>}<button className="vk-detail-quote" type="button" aria-pressed={items.some((item) => item.id === product.id)} onClick={() => addItem(quoteItemFromProduct(product, image))}>{items.some((item) => item.id === product.id) ? 'Added to quote' : 'Add to quote'} {items.some((item) => item.id === product.id) ? <Check size={16} /> : <ArrowRight size={16} />}</button></div></div>
   </section>
 }
 
 export function CategoriesPage() {
   const roots = getRootCategories()
-  return <div className="vk-catalog-page"><div className="vk-catalog-title"><span>VK LIGHTS · CATEGORY REFERENCE</span><h1>Product Categories</h1><p>Browse the initial VK LIGHTS category structure.</p></div><p className="vk-catalog-provenance">Public categories and catalogue data are reference material; product entries are not verified VK LIGHTS inventory.</p><div className="vk-category-index">{roots.map((category) => <section key={category.id}><h2><a href={categoryHref(category)}>{category.name}<span>{category.count}</span></a></h2>{getCategoryChildren(category).length > 0 && <div>{getCategoryChildren(category).map((child) => <a key={child.id} href={categoryHref(child)}>{child.name}<span>{child.count}</span></a>)}</div>}</section>)}</div></div>
+  return <div className="vk-catalog-page"><div className="vk-catalog-title"><span>VK LIGHTS · CATEGORIES</span><h1>Product Categories</h1><p>Browse the VK LIGHTS category structure.</p></div><div className="vk-category-index">{roots.map((category) => <section key={category.id}><h2><a href={categoryHref(category)}>{category.name}<span>{category.count}</span></a></h2>{getCategoryChildren(category).length > 0 && <div>{getCategoryChildren(category).map((child) => <a key={child.id} href={categoryHref(child)}>{child.name}<span>{child.count}</span></a>)}</div>}</section>)}</div></div>
 }
 
 export function NotFoundPage() {
